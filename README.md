@@ -1,5 +1,7 @@
 # Timekeeper
 
+Version 1.1.0 · A Lucid Methods product
+
 ![Timekeeper logo](timekeeper-logo.png)
 
 **Keep every speaker on time. Keep every presentation on track.**
@@ -31,6 +33,15 @@ Multi-speaker presentations often overrun because individual speaking allocation
 5. Continue to the timer and start the presentation.
 6. Use the transition button to finish each speaker's turn and start the next.
 
+## Legal and support
+
+- [Terms of Use](terms.html)
+- [Privacy Statement](privacy.html)
+- Contact: support@lucid-methods.com
+- The setup page includes a collapsible guide with browser-local preference storage.
+
+© 2026 Lucid Methods.
+
 ## Technology
 
 | Component | Implementation |
@@ -49,6 +60,8 @@ The application runs client-side without a dedicated backend or account sign-in.
 index.html            Application, styles and logic
 timekeeper-logo.png   Application branding
 timekeeper-icon.png   Browser favicon
+terms.html            Terms of Use
+privacy.html          Privacy Statement
 CNAME                 Custom domain configuration
 README.md             Project documentation
 ```
