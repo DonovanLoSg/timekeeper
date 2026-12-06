@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="timekeeper-icon.png"><title>Team Timekeeper</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#172e2b;font:16px system-ui}header{background:#153b36;color:white;padding:16px 5%;font-weight:700}main{max-width:1120px;margin:auto;padding:24px}h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.06em;margin:4px 0 18px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}article,section{background:white;border-radius:18px;padding:22px}.overall-card{background:#153b36;color:white}h2{font-size:19px;margin:0}b.clock{display:block;font-size:clamp(48px,7vw,94px);letter-spacing:-.06em;line-height:1.25}b.clock,td,small{font-variant-numeric:tabular-nums}progress{width:100%;height:7px;accent-color:#54b299}small{display:block;font-size:14px;margin-top:8px}button,input{font:inherit}button{border:1px solid #b6c7c0;background:white;border-radius:10px;padding:12px 18px;cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}.actions{display:flex;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}#go{background:#185b4f;color:white;font-weight:700;min-height:54px}.head{display:flex;justify-content:space-between;align-items:center}section{overflow:auto}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{text-align:left;padding:9px;border-top:1px solid #dce5df}th{font-size:14px}tr.live{background:#def1e6}.over{color:#d94d43}.overall-card .over{color:#ffaba4}.warn{color:#a86500}input{width:100%;padding:7px;border:1px solid #a1b4ae;border-radius:6px}dialog{border:0;border-radius:15px;width:min(540px,96vw)}label{display:block;margin:12px 0}.editrow{display:grid;grid-template-columns:1fr 90px;gap:8px;margin:6px 0}@media(max-width:600px){main{padding:14px}.cards{gap:8px}article,section{padding:13px}td,th{padding:7px 4px}h2{font-size:16px}}
+
+:root{--red:#b91f26;--gold:#ffbc0d;--ink:#291c19;--paper:#fffaf0}
+body{background:var(--paper);color:var(--ink)}
+header{display:flex;align-items:center;gap:12px;background:var(--red);border-bottom:5px solid var(--gold);font-weight:850}
+.brand-logo{display:block;width:auto;height:48px;object-fit:contain}
+h1{font-weight:900}
+article,section{border:1px solid #e5d7bb;box-shadow:0 4px 0 #eee2cc}
+.overall-card{background:var(--red);border-color:var(--red)}
+.current-card{background:#fff0bd}
+.clock{font-weight:900}
+progress{accent-color:var(--red)}
+.overall-card progress{accent-color:var(--gold)}
+#go{background:var(--gold);color:var(--ink);border-color:#d89c00}
+button{border-color:#c7aa86;font-weight:650}
+button:enabled:hover{filter:brightness(.95)}
+button:focus-visible,input:focus-visible{outline:3px solid #1261a6;outline-offset:2px}
+th{background:#fff2d4}td,th{border-color:#ebdec6}tr.live{background:#ffe399}
+.warn{color:#704800}.overall-card .warn{color:#ffe18a}.overall-card .over{color:white;text-decoration:underline}
+dialog{border-top:8px solid var(--red);color:var(--ink);background:var(--paper)}
+#setup{max-width:760px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}.editrow{grid-template-columns:minmax(0,1fr) 110px}.primary{background:var(--gold);font-weight:700}.settings input{margin-top:6px}dialog::backdrop{background:#291c1977}
+fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .clock{font-size:clamp(36px,6vw,80px)}@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.overall-card{grid-column:1 / -1}
+
+select{display:block;margin-top:6px;padding:8px 12px;font:inherit;border-radius:6px}
+:root{--surface:white;--tint:#fff0bd;--line:#c7aa86;color-scheme:light}
+html[data-theme="dark"]{--paper:#15171b;--ink:#f5f5f6;--surface:#24272e;--tint:#353944;--line:#80838d;--red:#58212b;--gold:#ffd05a;color-scheme:dark}
+html[data-theme="marina-bay"]{--paper:#eaf4fb;--ink:#122d44;--surface:#ffffff;--tint:#d3e8fb;--line:#829eb5;--red:#17496d;--gold:#8cdaef}
+html[data-theme="botanic-garden"]{--paper:#f1f6ea;--ink:#233923;--surface:#fffffb;--tint:#dce9cb;--line:#8b9f83;--red:#365735;--gold:#b8dc86}
+html[data-theme="desert-clay"]{--paper:#fbf3e9;--ink:#422c24;--surface:#fffbf7;--tint:#f6ddc9;--line:#b49a87;--red:#87442f;--gold:#f5b67e}
+html[data-theme="orchid-house"]{--paper:#faf2fc;--ink:#402746;--surface:#fffaff;--tint:#ebdaf2;--line:#a58cab;--red:#693c77;--gold:#eab4d8}
+html[data-theme="espresso-bar"]{--paper:#f6efe4;--ink:#402d21;--surface:#fffaf2;--tint:#ebdcc9;--line:#aa9582;--red:#593d30;--gold:#e8c58e}
+html[data-theme="midnight-aurora"]{--paper:#101d28;--ink:#e4faf5;--surface:#1a2d37;--tint:#244641;--line:#74968e;--red:#243449;--gold:#76e6bb;color-scheme:dark}
+html[data-theme="neon-arcade"]{--paper:#190f2d;--ink:#f8efff;--surface:#28183e;--tint:#44305c;--line:#9e82b8;--red:#472367;--gold:#ff8bce;color-scheme:dark}
+html[data-theme="deep-space"]{--paper:#101525;--ink:#ebf0ff;--surface:#1a233b;--tint:#283654;--line:#8091b7;--red:#293458;--gold:#a7baff;color-scheme:dark}
+html[data-theme="vintage-newsprint"]{--paper:#f4efdf;--ink:#312f29;--surface:#fffcf2;--tint:#e6dfcb;--line:#9d9889;--red:#47433a;--gold:#e3d5ac}
+html[data-theme="race-day"]{--paper:#f3f4f7;--ink:#232634;--surface:#ffffff;--tint:#e1e5ec;--line:#9199a6;--red:#982333;--gold:#ffe254}
+html[data-theme="contrast"]{--paper:black;--surface:black;--tint:#151515;--ink:white;--red:black;--gold:yellow;--line:white;color-scheme:dark}
+article,section,button,input,select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+article,section{box-shadow:0 3px 0 color-mix(in srgb,var(--line) 30%,transparent)}
+.current-card,th,tr.live{background:var(--tint)}
+.overall-card{background:var(--red);color:white}
+#go,.primary{background:var(--gold);color:#171717;border-color:var(--line)}
+td,th{border-color:var(--line)}tr.live td:first-child{font-weight:800}
+.warn,.over{color:inherit;text-decoration:underline}.over{text-decoration:double underline}
+:focus-visible{outline:3px solid currentColor!important;outline-offset:2px}
+[data-theme="contrast"] article,[data-theme="contrast"] section,[data-theme="contrast"] button{border:2px solid white}
+[data-theme="contrast"] tr.live{outline:2px solid yellow}
+.card-setting{display:flex;align-items:center;gap:9px}.card-setting input{width:18px;height:18px}
+.cards:has(> article[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards:has(> article[hidden]) .overall-card{grid-column:auto}
+.cards:has(#individualCard[hidden]):has(#deviationCard[hidden]) .overall-card{grid-column:1 / -1}
+.cards h2,#presentationTitle,#presentationSubtitle{overflow-wrap:anywhere}
+@media(max-width:480px){.cards:has(> article[hidden]) .clock{font-size:clamp(24px,7vw,34px)}}
+
+</style><header><img class="brand-logo" src="timekeeper-logo.png" alt=""> Team Timekeeper</header><main id="timer" hidden><h1 id="presentationTitle">Presentation timer</h1><p id="presentationSubtitle" hidden></p><div class="cards"><article class="current-card" id="individualCard"><h2 id="speaker"></h2><b class="clock" id="individual"></b><progress id="ip"></progress><small id="sd"></small></article><article id="deviationCard"><h2>Timing deviation</h2><b class="clock" id="deviation"></b><small id="pace"></small></article><article class="overall-card"><h2>Overall presentation</h2><b class="clock" id="overall"></b><progress id="op"></progress><small id="od"></small></article></div><div class="actions"><button id="go"></button><button id="undo">Undo handover</button><button id="reset">Reset run</button><span id="next"></span><button id="edit">Edit setup</button></div><section id="lineupSection"><h2>Speaker/topic lineup</h2><table><thead><tr><th>Speaker/topic</th><th>Allocated</th><th>Actual</th><th>Difference</th></tr></thead><tbody id="rows"></tbody></table></section></main><main id="setup"><h1>Presentation setup</h1><section><form id="plan"><label>Presentation title<input id="titleField" value="Presentation timer" maxlength="120"></label><label>Subtitle (optional)<input id="subtitleField" maxlength="240"></label><label>Theme<select id="theme"><option value="light">Light Mode</option><option value="dark">Dark Mode</option><option value="contrast">High Contrast</option><option value="marina-bay">Marina Bay</option><option value="botanic-garden">Botanic Garden</option><option value="desert-clay">Desert Clay</option><option value="orchid-house">Orchid House</option><option value="espresso-bar">Espresso Bar</option><option value="midnight-aurora">Midnight Aurora</option><option value="neon-arcade">Neon Arcade</option><option value="deep-space">Deep Space</option><option value="vintage-newsprint">Vintage Newsprint</option><option value="race-day">Race Day</option></select></label><label class="card-setting"><input id="showIndividual" type="checkbox" checked> Show individual speaker/topic timer card</label><label class="card-setting"><input id="showDeviation" type="checkbox" checked> Show timing deviation card</label><label class="card-setting"><input id="showLineup" type="checkbox" checked> Show speaker/topic lineup on timer</label>
+<div class="settings"><label>Number of speakers/topics<input type="number" min="1" max="500" step="1" id="count" required></label>
+<label>Overall time (mm:ss)<input id="limit" required pattern="[0-9]+:[0-5][0-9]"></label></div>
+<button id="generate" class="primary">Generate lineup</button><fieldset id="lineupPanel" hidden disabled><div class="head"><h2>Speaker/topic lineup</h2><button type="button" id="clear">Clear List</button></div><div class="editrow"><strong>Speaker/topic name</strong><strong>Time (mm:ss)</strong></div><div id="fields"></div>
+<p id="sum" aria-live="polite"></p><button class="primary">Continue to timer</button></fieldset></form></section></main>
+<dialog id="review" aria-labelledby="reviewTitle"><h2 id="reviewTitle">Times don’t match</h2><p id="difference"></p><button id="adjust" autofocus>Adjust times</button> <button id="proceed" class="primary">Proceed anyway</button></dialog><script>
+const $=id=>document.getElementById(id),fmt=n=>String(Math.floor(Math.abs(n)/60)).padStart(2,'0')+':'+String(Math.abs(n)%60).padStart(2,'0');
+const themeSelect = $('theme');
+const themeKey = 'teamClock.theme';
+try {
+  const savedTheme = localStorage.getItem(themeKey);
+  if (Array.from(themeSelect.options).some(option => option.value === savedTheme)) themeSelect.value = savedTheme;
+} catch {}
+document.documentElement.dataset.theme = themeSelect.value;
+themeSelect.onchange = () => {
+  document.documentElement.dataset.theme = themeSelect.value;
+  try { localStorage.setItem(themeKey, themeSelect.value); } catch {}
+};
+function bindDisplaySetting(inputId, targetId, fallback = '') {
+  const input = $(inputId);
+  const target = $(targetId);
+  const key = 'teamClock.' + inputId;
+  const toggle = input.type === 'checkbox';
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved !== null) {
+      if (toggle) input.checked = saved !== 'false';
+      else input.value = saved;
+    }
+  } catch {}
+  function apply() {
+    if (toggle) target.hidden = !input.checked;
+    else {
+      target.textContent = input.value.trim() || fallback;
+      target.hidden = !target.textContent;
+    }
+  }
+  apply();
+  input.addEventListener(toggle ? 'change' : 'input', () => {
+    apply();
+    try { localStorage.setItem(key, toggle ? String(input.checked) : input.value); } catch {}
+  });
+}
+bindDisplaySetting('showIndividual', 'individualCard');
+bindDisplaySetting('showDeviation', 'deviationCard');
+bindDisplaySetting('showLineup', 'lineupSection');
+bindDisplaySetting('titleField', 'presentationTitle', 'Presentation timer');
+bindDisplaySetting('subtitleField', 'presentationSubtitle');
+const previousLineup = ['Donovan', 'Phoebe', 'Diane', 'Melissa', 'Cannie', 'Judy', 'Umang'];
+const lineup = ['Captain America', 'Falcon', 'Hawkeye', 'Black Widow', 'Wasp', 'Doctor Strange', 'Iron Man'];
+const extraHeroes = ['Thor', 'Hulk', 'Black Panther', 'Captain Marvel', 'Scarlet Witch', 'Vision', 'Ant-Man'];
+function defaultName(index) {
+  if (index < lineup.length) return lineup[index];
+  const offset = index - lineup.length;
+  const hero = extraHeroes[offset % extraHeroes.length];
+  const round = Math.floor(offset / extraHeroes.length) + 1;
+  return round === 1 ? hero : hero + ' ' + round;
+}
+let s = {names: [...lineup], slots: lineup.map(() => 90), total: 720, marks: []};
+const storageKey = 'teamClock.qinet90';
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) {
+    Object.assign(s, JSON.parse(saved));
+  } else {
+    const previous = JSON.parse(localStorage.getItem('teamClock') || 'null');
+    if (previous && JSON.stringify(previous.names) === JSON.stringify(previousLineup)
+        && JSON.stringify(previous.slots) === JSON.stringify(s.slots)) {
+      Object.assign(s, previous);
+    }
+  }
+} catch {}
+function save(){localStorage.setItem(storageKey, JSON.stringify(s));draw()}
+function draw(){const m=s.marks,i=m.length-1,j=Math.max(0,Math.min(s.names.length-1,i)),now=Date.now(),sec=(a,b)=>Math.max(0,Math.floor((b-a)/1000)),elapsed=m.length?sec(m[0],m[s.names.length]??now):0,actual=k=>k<=i?sec(m[k],m[k+1]??now):0;
+function clock(id,bar,detail,used,max){let left=max-used,node=$(id);node.textContent=fmt(left)+(left<0?' over':'');node.className='clock '+(left<0?'over':left<=15?'warn':'');$(bar).max=max;$(bar).value=used;$(detail).textContent=fmt(used)+' elapsed / '+fmt(max)+' allocated'}
+const completed = Math.max(0, i);
+const planned = s.slots.slice(0, completed).reduce((sum, slot) => sum + slot, 0);
+const activeBudget = i >= 0 && i < s.names.length ? Math.min(actual(j), s.slots[j]) : 0;
+const drift = elapsed - planned - activeBudget;
+$('deviation').textContent = fmt(drift);
+$('pace').textContent = drift > 0 ? 'Behind the lineup schedule' : drift < 0 ? 'Ahead of the lineup schedule' : 'On schedule';
+clock('overall','op','od',elapsed,s.total);clock('individual','ip','sd',actual(j),s.slots[j]);$('speaker').textContent=(i<0?'First · ':i===s.names.length?'Finished · ':'Current · ')+s.names[j];$('go').textContent=i<0?'Start presentation':i===s.names.length?'Presentation complete':i===s.names.length-1?'Finish presentation':'End turn & start next speaker/topic';$('go').disabled=i===s.names.length;$('undo').disabled=i<1;$('edit').disabled=i>=0;$('reset').disabled=i<0;$('next').textContent=j<s.names.length-1?'Up next · '+s.names[j+1]:'';$('rows').replaceChildren(...s.names.map((name,k)=>{let tr=document.createElement('tr'),a=actual(k),diff=a-s.slots[k];if(k===i)tr.className='live';for(let v of [name,fmt(s.slots[k]),k<=i?fmt(a):'—',k<=i?(diff===0?'On time':fmt(diff)+(diff>0?' over':' under')):'—'])tr.insertCell().textContent=v;return tr}))}
+$('go').onclick=e=>{if(e.detail>1||s.marks.length>s.names.length)return;s.marks.push(Date.now());save()};$('undo').onclick=()=>{s.marks.pop();save()};$('reset').onclick=()=>{if(confirm('Clear recorded times and start a new run?')){s.marks=[];save()}};
+const form = $('plan');
+const fields = $('fields');
+function seconds(value) {
+  if (!/^[0-9]+:[0-5][0-9]$/.test(value)) return 0;
+  const [minutes, seconds] = value.split(':').map(Number);
+  const total = minutes * 60 + seconds;
+  return Number.isSafeInteger(total) ? total : 0;
+}
+function generateLineup() {
+  const count = $('count').valueAsNumber;
+  if (!$('count').validity.valid || !Number.isInteger(count)) return;
+  const total = seconds($('limit').value);
+  if (total < count) return alert('Allow at least one second per speaker/topic.');
+  fields.replaceChildren();
+  while (fields.childElementCount < count) {
+    const i = fields.childElementCount;
+    const row = document.createElement('div');
+    row.className = 'editrow';
+    row.innerHTML = '<input required maxlength="60"><input required pattern="[0-9]+:[0-5][0-9]">';
+    const [name, time] = row.children;
+    name.setAttribute('aria-label', 'Speaker/topic ' + (i + 1) + ' name');
+    time.setAttribute('aria-label', 'Speaker/topic ' + (i + 1) + ' time');
+    name.value = s.names[i] || defaultName(i);
+    time.value = fmt(Math.floor(total / count) + Number(i < total % count));
+    fields.append(row);
+  }
+  $('lineupPanel').hidden = false;
+  $('lineupPanel').disabled = false;
+  $('generate').hidden = true;
+  $('generate').disabled = true;
+  summarize();
+}
+function hideLineup() {
+  fields.replaceChildren();
+  $('lineupPanel').hidden = true;
+  $('lineupPanel').disabled = true;
+  $('generate').hidden = false;
+  $('generate').disabled = false;
+}
+function readPlan() {
+  const rows = Array.from(fields.children).filter(row => !row.hidden);
+  return {names: rows.map(row => row.children[0].value.trim()), slots: rows.map(row => seconds(row.children[1].value)), total: seconds($('limit').value)};
+}
+function allocated(plan) { return plan.slots.reduce((a,b) => a+b,0); }
+function summarize() {
+  const plan = readPlan();
+  $('sum').textContent = plan.slots.every(Boolean) ? 'Total speaker/topic time · ' + fmt(allocated(plan)) : 'Enter each time in mm:ss.';
+}
+function setup() {
+  if (!s.avengersDefaults) {
+    s.names = s.names.map((name, i) =>
+      name === previousLineup[i] || name === 'Speaker ' + (i + 1) ? defaultName(i) : name);
+    s.avengersDefaults = true;
+  }
+  $('timer').hidden = true;
+  $('setup').hidden = false;
+  $('count').value = s.names.length;
+  $('limit').value = fmt(s.total);
+  hideLineup();
+}
+function showTimer() {
+  $('setup').hidden = true;
+  $('timer').hidden = false;
+  draw();
+}
+function acceptPlan() {
+  Object.assign(s, readPlan());
+  save();
+  showTimer();
+}
+$('edit').onclick = setup;
+$('count').oninput = hideLineup;
+$('limit').oninput = hideLineup;
+$('clear').onclick = () => {
+  hideLineup();
+  $('count').value = '';
+  $('count').focus();
+};
+form.oninput = summarize;
+form.onsubmit = event => {
+  event.preventDefault();
+  if ($('lineupPanel').hidden) return generateLineup();
+  const plan = readPlan();
+  if (!plan.total || plan.slots.includes(0) || plan.names.includes('')) return alert('Enter a name and a positive time for each speaker/topic and the presentation.');
+  const difference = allocated(plan) - plan.total;
+  if (!difference) return acceptPlan();
+  $('difference').textContent = 'Speaker/topic time totals ' + fmt(allocated(plan)) + ', which is ' + fmt(difference) + (difference > 0 ? ' over' : ' under') + ' the overall time of ' + fmt(plan.total) + '. Proceed with these times?';
+  $('review').showModal();
+};
+$('adjust').onclick = () => $('review').close();
+$('proceed').onclick = () => { $('review').close(); acceptPlan(); };
+if (s.marks.length) showTimer(); else setup();
+setInterval(() => { if (!$('timer').hidden) draw(); },500);
+</script></html>
