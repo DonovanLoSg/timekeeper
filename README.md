@@ -1,6 +1,6 @@
 # Timekeeper
 
-Version 1.1.0 · A Lucid Methods product
+Version 1.2.0 · A Lucid Methods product
 
 ![Timekeeper logo](timekeeper-logo.png)
 
@@ -41,6 +41,10 @@ Multi-speaker presentations often overrun because individual speaking allocation
 - The setup page includes a collapsible guide with browser-local preference storage.
 
 © 2026 Lucid Methods.
+
+## Optional usage analytics
+
+GA4 loads only after explicit opt-in on the approved HTTPS production domains. The footer provides privacy preferences. Events: `page_view`, `setup_completed`, `presentation_started`, `presentation_completed`, `presentation_reset`. No user-entered content is included in event payloads. Local testing does not send analytics. Planned production domain: https://timekeeper.lucid-methods.com/ (DNS migration pending).
 
 ## Technology
 
