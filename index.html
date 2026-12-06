@@ -56,13 +56,73 @@ td,th{border-color:var(--line)}tr.live td:first-child{font-weight:800}
 @media(max-width:480px){.cards:has(> article[hidden]) .clock{font-size:clamp(24px,7vw,34px)}}
 
 .usage-guide{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px}.usage-guide summary{cursor:pointer;font-weight:750}.usage-guide li{margin:6px 0}.product-footer{max-width:1120px;margin:12px auto;padding:18px 24px;text-align:center;font-size:13px;border-top:1px solid var(--line)}.product-footer a{color:inherit}.brand-caption{font-size:12px;font-weight:500;display:block}
+#privacyOpen{font-size:inherit;padding:4px 8px}#privacyPanel{max-width:760px;margin:12px auto;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}#privacyPanel p{line-height:1.5}#privacyPanel a{color:inherit}#privacyPanel button{margin:4px}
 </style><header><img class="brand-logo" src="timekeeper-logo.png" alt=""> <span>Team Timekeeper<span class="brand-caption">A Lucid Methods product</span></span></header><main id="timer" hidden><h1 id="presentationTitle">Presentation timer</h1><p id="presentationSubtitle" hidden></p><div class="cards"><article class="current-card" id="individualCard"><h2 id="speaker"></h2><b class="clock" id="individual"></b><progress id="ip"></progress><small id="sd"></small></article><article id="deviationCard"><h2>Timing deviation</h2><b class="clock" id="deviation"></b><small id="pace"></small></article><article class="overall-card"><h2>Overall presentation</h2><b class="clock" id="overall"></b><progress id="op"></progress><small id="od"></small></article></div><div class="actions"><button id="go"></button><button id="undo">Undo handover</button><button id="reset">Reset run</button><span id="next"></span><button id="edit">Edit setup</button></div><section id="lineupSection"><h2>Speaker/topic lineup</h2><table><thead><tr><th>Speaker/topic</th><th>Allocated</th><th>Actual</th><th>Difference</th></tr></thead><tbody id="rows"></tbody></table></section></main><main id="setup"><h1>Presentation setup</h1><details class="usage-guide" id="usageGuide" open><summary>How to use Timekeeper</summary><ol><li>Enter the number of speakers or topics and the overall duration (mm:ss).</li><li>Select Generate lineup to divide the time equally.</li><li>Adjust names and individual time allocations as needed.</li><li>Personalise the title, theme and dashboard display options.</li><li>Select Continue to timer, then Start presentation. Use the transition button to advance through speakers.</li></ol><p>Tip: settings and timing records are saved in this browser.</p></details><section><form id="plan"><label>Presentation title<input id="titleField" value="Presentation timer" maxlength="120"></label><label>Subtitle (optional)<input id="subtitleField" maxlength="240"></label><label>Theme<select id="theme"><option value="light">Light Mode</option><option value="dark">Dark Mode</option><option value="contrast">High Contrast</option><option value="marina-bay">Marina Bay</option><option value="botanic-garden">Botanic Garden</option><option value="desert-clay">Desert Clay</option><option value="orchid-house">Orchid House</option><option value="espresso-bar">Espresso Bar</option><option value="midnight-aurora">Midnight Aurora</option><option value="neon-arcade">Neon Arcade</option><option value="deep-space">Deep Space</option><option value="vintage-newsprint">Vintage Newsprint</option><option value="race-day">Race Day</option></select></label><label class="card-setting"><input id="showIndividual" type="checkbox" checked> Show individual speaker/topic timer card</label><label class="card-setting"><input id="showDeviation" type="checkbox" checked> Show timing deviation card</label><label class="card-setting"><input id="showLineup" type="checkbox" checked> Show speaker/topic lineup on timer</label>
 <div class="settings"><label>Number of speakers/topics<input type="number" min="1" max="500" step="1" id="count" required></label>
 <label>Overall time (mm:ss)<input id="limit" required pattern="[0-9]+:[0-5][0-9]"></label></div>
 <button id="generate" class="primary">Generate lineup</button><fieldset id="lineupPanel" hidden disabled><div class="head"><h2>Speaker/topic lineup</h2><button type="button" id="clear">Clear List</button></div><div class="editrow"><strong>Speaker/topic name</strong><strong>Time (mm:ss)</strong></div><div id="fields"></div>
 <p id="sum" aria-live="polite"></p><button class="primary">Continue to timer</button></fieldset></form></section></main>
-<footer class="product-footer">A Lucid Methods product · Designed and developed by Donovan Lo<br>© 2026 Lucid Methods · Version 1.1.0<br><a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Statement</a></footer><dialog id="review" aria-labelledby="reviewTitle"><h2 id="reviewTitle">Times don’t match</h2><p id="difference"></p><button id="adjust" autofocus>Adjust times</button> <button id="proceed" class="primary">Proceed anyway</button></dialog><script>
+<footer class="product-footer">A Lucid Methods product · Designed and developed by Donovan Lo<br>© 2026 Lucid Methods · Version 1.2.0<br><a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Statement</a> · <button type="button" id="privacyOpen">Privacy preferences</button></footer><aside id="privacyPanel" hidden aria-labelledby="privacyHeading"><h2 id="privacyHeading">Privacy preferences</h2><p>Timekeeper uses local browser storage to remember your settings. Optional Google Analytics measures usage, including presentation starts and completions. Your speaker names and presentation titles are not sent. You can change your choice at any time.</p><p><a href="privacy.html" target="_blank" rel="noopener">Read our Privacy Statement</a></p><p id="privacyStatus" aria-live="polite"></p><button type="button" id="privacyDecline">Essential only</button><button type="button" id="privacyAccept">Accept analytics</button></aside><dialog id="review" aria-labelledby="reviewTitle"><h2 id="reviewTitle">Times don’t match</h2><p id="difference"></p><button id="adjust" autofocus>Adjust times</button> <button id="proceed" class="primary">Proceed anyway</button></dialog><script>
 const $=id=>document.getElementById(id),fmt=n=>String(Math.floor(Math.abs(n)/60)).padStart(2,'0')+':'+String(Math.abs(n)%60).padStart(2,'0');
+const measurementId = 'G-ZQ9VGC8D31';
+const consentKey = 'teamClock.analyticsConsent.v1';
+const analyticsHost = ['timekeeper.lucid-methods.com','timekeeper.donovanlo.sg'].includes(location.hostname) && location.protocol === 'https:';
+let analyticsConsent = null, analyticsLoaded = false;
+try { analyticsConsent = localStorage.getItem(consentKey); } catch {}
+window['ga-disable-' + measurementId] = true;
+function enableAnalytics() {
+  if (!analyticsHost || analyticsConsent !== 'accepted' || analyticsLoaded) return;
+  analyticsLoaded = true;
+  window['ga-disable-' + measurementId] = false;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+'/',page_referrer:'',page_title:'Timekeeper'});
+  trackUsage('page_view');
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id='+measurementId;
+  document.head.append(tag);
+}
+function trackUsage(event) {
+  if (!analyticsHost || analyticsConsent !== 'accepted' || !analyticsLoaded || !window.gtag) return;
+  if (!['page_view','setup_completed','presentation_started','presentation_completed','presentation_reset'].includes(event)) return;
+  try { window.gtag('event',event,{page_location:location.origin+'/',page_referrer:'',page_title:'Timekeeper'}); } catch {}
+}
+function removeAnalyticsCookies() {
+  for (const item of document.cookie.split(';')) {
+    const name = item.split('=')[0].trim();
+    if (!/^_ga(?:_|$)/.test(name)) continue;
+    const parts = location.hostname.split('.');
+    const domains = ['', ...parts.map((_,i)=>parts.slice(i).join('.')).filter(d=>d.includes('.'))];
+    for (const domain of domains) document.cookie = name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');
+  }
+}
+function setAnalyticsConsent(choice) {
+  analyticsConsent = choice;
+  try { localStorage.setItem(consentKey,choice); } catch {}
+  if (choice === 'accepted') {
+    window['ga-disable-' + measurementId] = false;
+    if (analyticsLoaded) window.gtag('consent','update',{analytics_storage:'granted'});
+    else enableAnalytics();
+  } else {
+    window['ga-disable-' + measurementId] = true;
+    if (analyticsLoaded) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    removeAnalyticsCookies();
+  }
+  $('privacyPanel').hidden = true;
+}
+$('privacyOpen').onclick = () => {
+  $('privacyStatus').textContent = analyticsConsent === 'accepted' ? 'Current choice: analytics accepted.' : 'Current choice: essential storage only.';
+  $('privacyPanel').hidden = false;
+  $('privacyPanel').scrollIntoView({block:'nearest'});
+  $('privacyDecline').focus();
+};
+$('privacyDecline').onclick = () => setAnalyticsConsent('declined');
+$('privacyAccept').onclick = () => setAnalyticsConsent('accepted');
+if (analyticsConsent === 'accepted') enableAnalytics();
+else if (analyticsConsent !== 'declined') $('privacyPanel').hidden = false;
 const usageGuide = $('usageGuide');
 try { usageGuide.open = localStorage.getItem('teamClock.guideOpen') !== 'false'; } catch {}
 usageGuide.addEventListener('toggle', () => { try { localStorage.setItem('teamClock.guideOpen', String(usageGuide.open)); } catch {} });
@@ -141,7 +201,7 @@ const drift = elapsed - planned - activeBudget;
 $('deviation').textContent = fmt(drift);
 $('pace').textContent = drift > 0 ? 'Behind the lineup schedule' : drift < 0 ? 'Ahead of the lineup schedule' : 'On schedule';
 clock('overall','op','od',elapsed,s.total);clock('individual','ip','sd',actual(j),s.slots[j]);$('speaker').textContent=(i<0?'First · ':i===s.names.length?'Finished · ':'Current · ')+s.names[j];$('go').textContent=i<0?'Start presentation':i===s.names.length?'Presentation complete':i===s.names.length-1?'Finish presentation':'End turn & start next speaker/topic';$('go').disabled=i===s.names.length;$('undo').disabled=i<1;$('edit').disabled=i>=0;$('reset').disabled=i<0;$('next').textContent=j<s.names.length-1?'Up next · '+s.names[j+1]:'';$('rows').replaceChildren(...s.names.map((name,k)=>{let tr=document.createElement('tr'),a=actual(k),diff=a-s.slots[k];if(k===i)tr.className='live';for(let v of [name,fmt(s.slots[k]),k<=i?fmt(a):'—',k<=i?(diff===0?'On time':fmt(diff)+(diff>0?' over':' under')):'—'])tr.insertCell().textContent=v;return tr}))}
-$('go').onclick=e=>{if(e.detail>1||s.marks.length>s.names.length)return;s.marks.push(Date.now());save()};$('undo').onclick=()=>{s.marks.pop();save()};$('reset').onclick=()=>{if(confirm('Clear recorded times and start a new run?')){s.marks=[];save()}};
+$('go').onclick=e=>{if(e.detail>1||s.marks.length>s.names.length)return;const starting=s.marks.length===0, finishing=s.marks.length===s.names.length;s.marks.push(Date.now());save();if(starting)trackUsage('presentation_started');if(finishing)trackUsage('presentation_completed')};$('undo').onclick=()=>{s.marks.pop();save()};$('reset').onclick=()=>{if(confirm('Clear recorded times and start a new run?')){s.marks=[];save();trackUsage('presentation_reset')}};
 const form = $('plan');
 const fields = $('fields');
 function seconds(value) {
@@ -211,6 +271,7 @@ function acceptPlan() {
   Object.assign(s, readPlan());
   save();
   showTimer();
+  trackUsage('setup_completed');
 }
 $('edit').onclick = setup;
 $('count').oninput = hideLineup;
