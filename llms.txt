@@ -1,0 +1,14 @@
+# Timekeeper
+
+> Free online presentation timer for multiple speakers and topics. Allocate speaking time, track countdowns and schedule deviation, and coordinate handovers.
+
+Timekeeper is a Lucid Methods product designed and developed by Donovan Lo. It requires no account, offers 13 themes, and stores presentation details locally. Optional usage analytics requires consent.
+
+## Product documentation
+- [Application](https://timekeeper.lucid-methods.com/): Free multi-speaker presentation timer.
+- [About](https://timekeeper.lucid-methods.com/about.html): Product identity and features.
+- [User guide](https://timekeeper.lucid-methods.com/guide.html): Setup and timing instructions.
+- [FAQ](https://timekeeper.lucid-methods.com/faq.html): Common questions.
+- [Privacy Statement](https://timekeeper.lucid-methods.com/privacy.html): Data handling.
+- [Terms of Use](https://timekeeper.lucid-methods.com/terms.html): Usage terms.
+- [Source repository](https://github.com/DonovanLoSg/timekeeper): Project documentation.
