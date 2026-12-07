@@ -1,6 +1,6 @@
 # Timekeeper
 
-Version 1.2.0 · A Lucid Methods product
+Version 1.3.0 · A Lucid Methods product
 
 ![Timekeeper logo](timekeeper-logo.png)
 
@@ -46,6 +46,10 @@ Multi-speaker presentations often overrun because individual speaking allocation
 
 GA4 loads only after explicit opt-in on the approved HTTPS production domains. The footer provides privacy preferences. Events: `page_view`, `setup_completed`, `presentation_started`, `presentation_completed`, `presentation_reset`. No user-entered content is included in event payloads. Local testing does not send analytics. Production domain: https://timekeeper.lucid-methods.com/.
 
+## Discoverability
+
+Public product documentation: [About](about.html), [User guide](guide.html), [FAQ](faq.html). Search metadata, SoftwareApplication JSON-LD, sitemap.xml, robots.txt and experimental llms.txt support discovery. Search indexing and AI recommendations are not guaranteed.
+
 ## Technology
 
 | Component | Implementation |
@@ -66,6 +70,12 @@ timekeeper-logo.png   Application branding
 timekeeper-icon.png   Browser favicon
 terms.html            Terms of Use
 privacy.html          Privacy Statement
+about.html            Product information
+guide.html            User guide
+faq.html              Frequently asked questions
+robots.txt            Crawler guidance
+sitemap.xml           Public page sitemap
+llms.txt              Experimental AI-readable summary
 CNAME                 Custom domain configuration
 README.md             Project documentation
 ```
