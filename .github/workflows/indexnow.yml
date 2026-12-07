@@ -1,0 +1,76 @@
+name: IndexNow notification
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timekeeper-indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public key and submit sitemap URLs
+        env:
+          SITE: https://timekeeper.lucid-methods.com
+          INDEXNOW_KEY: 3eeab6d768064acfb4e92d07a92c14f2
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+
+          site = os.environ["SITE"]
+          key = os.environ["INDEXNOW_KEY"]
+          host = urllib.parse.urlsplit(site).hostname
+          key_url = f"{site}/{key}.txt"
+
+          def read(url):
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  return response.read()
+
+          if read(key_url).decode().strip() != key:
+              raise SystemExit("Public IndexNow key does not match")
+
+          root = ET.fromstring(read(f"{site}/sitemap.xml"))
+          urls = sorted(set(
+              node.text.strip()
+              for node in root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+              if node.text
+          ))
+          if not urls or len(urls) > 10000:
+              raise SystemExit("Unexpected sitemap URL count")
+          for url in urls:
+              parsed = urllib.parse.urlsplit(url)
+              if parsed.scheme != "https" or parsed.netloc != host:
+                  raise SystemExit(f"Unexpected sitemap URL: {url}")
+
+          payload = json.dumps({
+              "host": host, "key": key,
+              "keyLocation": key_url, "urlList": urls
+          }).encode()
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload, headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              if response.status not in (200, 202):
+                  raise SystemExit(f"Unexpected HTTP {response.status}")
+              print(f"IndexNow HTTP {response.status}: {len(urls)} URLs submitted")
+              if response.status == 202:
+                  print("::warning::Accepted; key validation pending")
+          PY
