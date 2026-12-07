@@ -6,7 +6,7 @@ Version 1.2.0 · A Lucid Methods product
 
 **Keep every speaker on time. Keep every presentation on track.**
 
-[Launch Timekeeper](https://timekeeper.donovanlo.sg/)
+[Launch Timekeeper](https://timekeeper.lucid-methods.com/)
 
 ## Business problem
 
@@ -26,7 +26,7 @@ Multi-speaker presentations often overrun because individual speaking allocation
 
 ## Getting started
 
-1. Open the [live application](https://timekeeper.donovanlo.sg/).
+1. Open the [live application](https://timekeeper.lucid-methods.com/).
 2. Enter the number of speakers or topics and overall duration in `mm:ss` format.
 3. Generate the lineup and adjust names and time allocations as required.
 4. Choose a theme and dashboard display options.
@@ -44,7 +44,7 @@ Multi-speaker presentations often overrun because individual speaking allocation
 
 ## Optional usage analytics
 
-GA4 loads only after explicit opt-in on the approved HTTPS production domains. The footer provides privacy preferences. Events: `page_view`, `setup_completed`, `presentation_started`, `presentation_completed`, `presentation_reset`. No user-entered content is included in event payloads. Local testing does not send analytics. Planned production domain: https://timekeeper.lucid-methods.com/ (DNS migration pending).
+GA4 loads only after explicit opt-in on the approved HTTPS production domains. The footer provides privacy preferences. Events: `page_view`, `setup_completed`, `presentation_started`, `presentation_completed`, `presentation_reset`. No user-entered content is included in event payloads. Local testing does not send analytics. Production domain: https://timekeeper.lucid-methods.com/.
 
 ## Technology
 
